@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taruna Aiyyar · PM Pitch · Bobyard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:         #e8e8e6;
+  --bg2:        #ddddd9;
+  --white:      #ffffff;
+  --nav:        #0f0f0f;
+  --ink:        #111111;
+  --ink2:       #3a3a3a;
+  --ink3:       #888884;
+  --blue:       #2460f7;
+  --blue-mid:   #1a4fd6;
+  --blue-pale:  #eaf0ff;
+  --blue-border:#c0d0fa;
+  --red-pale:   #fff0ee;
+  --red-border: #fbc8bf;
+  --red:        #d63a20;
+  --rule:       #d0cfcb;
+  --rule-light: #e4e3df;
+}
+
+@page { size: A4; margin: 0; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  width: 210mm;
+  min-height: 297mm;
+  display: flex;
+  flex-direction: column;
+}
+
+/* TOP NAV BAR — mirrors Bobyard header */
+.topbar {
+  background: var(--nav);
+  padding: 0 12mm;
+  height: 11mm;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+
+.brand-name {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.topbar-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 7.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+}
+
+.demo-btn {
+  background: var(--blue);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+/* CONTENT AREA */
+.content {
+  padding: 9mm 12mm 8mm;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* NAME HEADER */
+.header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  padding-bottom: 7px;
+  border-bottom: 2px solid var(--ink);
+  margin-bottom: 9px;
+}
+
+.name {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.name-sub {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 7.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  margin-top: 4px;
+}
+
+.header-right { text-align: right; }
+
+.role-target {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--blue);
+  line-height: 1.3;
+}
+
+.role-co {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 7.5px;
+  letter-spacing: 0.1em;
+  color: var(--ink3);
+  text-transform: uppercase;
+  margin-top: 3px;
+}
+
+/* THESIS */
+.thesis {
+  background: var(--white);
+  border: 1px solid var(--blue-border);
+  border-left: 3px solid var(--blue);
+  border-radius: 0 5px 5px 0;
+  padding: 9px 12px;
+  margin-bottom: 9px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  align-items: center;
+}
+
+.thesis-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 7px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--blue-mid);
+  white-space: nowrap;
+}
+
+.thesis-text {
+  font-size: 10.5px;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--ink2);
+}
+
+.thesis-text strong { color: var(--blue); font-weight: 600; }
+
+/* BODY */
+.body-grid {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr 1px 1fr;
+  gap: 0 10px;
+  flex: 1;
+  margin-bottom: 8px;
+}
+
+.col-rule { background: var(--rule); width: 1px; }
+.col { display: flex; flex-direction: column; }
+
+.sec-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 7px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 6px;
+  display: block;
+}
+
+/* FIT */
+.fit-item { margin-bottom: 7px; }
+
+.fit-role {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 7px;
+  letter-spacing: 0.06em;
+  color: var(--blue-mid);
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.fit-title {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.3;
+  margin-bottom: 2px;
+}
+
+.fit-body {
+  font-size: 9px;
+  font-weight: 300;
+  color: var(--ink2);
+  line-height: 1.55;
+}
+
+/* APPROACH */
+.approach-block {
+  background: var(--white);
+  border: 1px solid var(--rule);
+  border-top: 2.5px solid var(--blue);
+  border-radius: 0 0 4px 4px;
+  padding: 7px 8px;
+  margin-bottom: 6px;
+}
+
+.approach-week {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 7px;
+  letter-spacing: 0.1em;
+  color: var(--ink3);
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.approach-title {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 5px;
+}
+
+.approach-list { list-style: none; }
+
+.approach-list li {
+  font-size: 8.5px;
+  font-weight: 300;
+  color: var(--ink2);
+  line-height: 1.5;
+  padding-left: 12px;
+  position: relative;
+  margin-bottom: 3px;
+}
+
+.approach-list li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 5px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--blue);
+  opacity: 0.4;
+}
+
+/* GAPS */
+.gap-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin-bottom: 5px;
+}
+
+.gap-card {
+  background: var(--red-pale);
+  border: 1px solid var(--red-border);
+  border-radius: 4px;
+  padding: 5px 7px;
+}
+
+.gap-card-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 6.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 2px;
+}
+
+.gap-card-text {
+  font-size: 8.5px;
+  font-weight: 300;
+  color: var(--ink2);
+  line-height: 1.45;
+}
+
+.opp-card {
+  background: var(--blue-pale);
+  border: 1px solid var(--blue-border);
+  border-radius: 4px;
+  padding: 5px 7px;
+}
+
+.opp-card-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 6.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--blue-mid);
+  margin-bottom: 2px;
+}
+
+.opp-card-text {
+  font-size: 8.5px;
+  font-weight: 300;
+  color: var(--ink2);
+  line-height: 1.45;
+}
+
+/* PROOF */
+.proof-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin-top: 3px;
+}
+
+.proof-stat {
+  background: var(--white);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 6px 7px;
+  text-align: center;
+}
+
+.proof-num {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--blue);
+  line-height: 1;
+  letter-spacing: -0.3px;
+}
+
+.proof-label {
+  font-size: 7px;
+  font-weight: 300;
+  color: var(--ink3);
+  margin-top: 3px;
+  line-height: 1.35;
+}
+
+/* FOOTER */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 7px;
+  border-top: 1px solid var(--rule);
+}
+
+.footer-left {
+  font-size: 8px;
+  font-weight: 300;
+  color: var(--ink3);
+}
+
+.footer-left strong { color: var(--ink2); font-weight: 500; }
+
+.footer-right {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 0.06em;
+  color: var(--blue-mid);
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- TOP NAV -->
+  <div class="topbar">
+    <div class="topbar-brand">
+      <span class="brand-name">Bobyard</span>
+    </div>
+    <div class="topbar-right">
+      <span class="topbar-label">Product Manager Application</span>
+      <span class="demo-btn">Taruna Aiyyar</span>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- HEADER -->
+    <div class="header">
+      <div>
+        <div class="name">Taruna Aiyyar</div>
+        <div class="name-sub">Architect · Marketer · Systems Thinker</div>
+      </div>
+      <div class="header-right">
+        <div class="role-target">Product Manager</div>
+        <div class="role-co">Applying to · Bobyard</div>
+      </div>
+    </div>
+
+    <!-- THESIS -->
+    <div class="thesis">
+      <span class="thesis-label">Positioning</span>
+      <span class="thesis-text">A PM role at a construction AI startup requires three things simultaneously: <strong>deep customer empathy, structured product thinking, and GTM fluency.</strong> My background maps directly to each. Trained as an architect to design systems under constraint, retrained as a marketer to translate data into decisions, I sit at the intersection Bobyard needs as it moves from landscaping beachhead to multi-trade platform.</span>
+    </div>
+
+    <!-- BODY -->
+    <div class="body-grid">
+
+      <!-- COL 1 -->
+      <div class="col">
+        <span class="sec-label">Fit against role requirements</span>
+
+        <div class="fit-item">
+          <div class="fit-role">Req: Understand customer workflows</div>
+          <div class="fit-title">Trained to map workflows before redesigning them</div>
+          <div class="fit-body">At ListenFirst, I produce weekly intelligence reports for Lionsgate, Paramount, and Disney, translating raw social data into executive decisions. The workflow is repetitive, high-stakes, and zero-margin-for-error. That is the same constraint Bobyard estimators operate under every day.</div>
+        </div>
+
+        <div class="fit-item">
+          <div class="fit-role">Req: Shape product vision and roadmap</div>
+          <div class="fit-title">Architecture is constraint-based systems design</div>
+          <div class="fit-body">A B.Arch trains you to ask "why this, not that" before drawing anything. I applied the same logic to AKIA's full GTM strategy, building from customer insight to roadmap to CEO pitch. Product vision without that upstream rigor produces features, not products.</div>
+        </div>
+
+        <div class="fit-item">
+          <div class="fit-role">Req: Create and validate new products</div>
+          <div class="fit-title">Validation means data, not opinion</div>
+          <div class="fit-body">At QIAGEN I designed an ABM lead scoring framework from scratch, scored 10,000+ healthcare records against ICP signals, and projected a 10% lift in product adoption. That is the process I would bring to every new product Bobyard considers shipping.</div>
+        </div>
+
+        <div class="fit-item">
+          <div class="fit-role">Req: Work with marketing and sales</div>
+          <div class="fit-title">Medill IMC is a bridge degree by design</div>
+          <div class="fit-body">Northwestern Medill IMC with a data analytics concentration means I move fluidly between customer insight and market narrative. I have written the strategy, the pitch, and the deck. I understand what sales needs to close and what marketing needs to generate demand.</div>
+        </div>
+      </div>
+
+      <div class="col-rule"></div>
+
+      <!-- COL 2 -->
+      <div class="col">
+        <span class="sec-label">How I would approach the role</span>
+
+        <div class="approach-block">
+          <div class="approach-week">Phase 1 · Diagnose</div>
+          <div class="approach-title">Map the real workflow before forming opinions</div>
+          <ul class="approach-list">
+            <li>Shadow 5 or more estimators through live takeoffs end to end</li>
+            <li>Audit all customer support touchpoints for recurring friction patterns</li>
+            <li>Document the full preconstruction workflow before and after Bobyard</li>
+            <li>Identify where AI confidence scoring changes estimator behavior</li>
+          </ul>
+        </div>
+
+        <div class="approach-block">
+          <div class="approach-week">Phase 2 · Analyze</div>
+          <div class="approach-title">Locate the next highest-leverage unlock</div>
+          <ul class="approach-list">
+            <li>Audit the multi-trade pipeline to determine which trade is next and on what basis</li>
+            <li>Stress-test current positioning against 2026 construction AI buyer research</li>
+            <li>Identify where the funnel loses mid-market contractors before demo conversion</li>
+            <li>Map product and content gaps relative to Beam AI and Exayard moves</li>
+          </ul>
+        </div>
+
+        <div class="approach-block">
+          <div class="approach-week">Phase 3 · Propose</div>
+          <div class="approach-title">Deliver a prioritized roadmap with evidence</div>
+          <ul class="approach-list">
+            <li>Present a ranked opportunity set tied directly to customer and market data</li>
+            <li>Propose a product-led entry point alongside the existing demo-led funnel</li>
+            <li>Draft the platform narrative needed for multi-trade expansion GTM</li>
+            <li>Align product, marketing, and sales on a single shared ICP definition</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-rule"></div>
+
+      <!-- COL 3 -->
+      <div class="col">
+        <span class="sec-label">Gaps I have already identified</span>
+
+        <div class="gap-row">
+          <div class="gap-card">
+            <div class="gap-card-label">Gap 1 · Evidenced</div>
+            <div class="gap-card-text">No pricing page, no free trial, and every CTA routes to a demo. This excludes the 79% of contractors in early research mode who will not book a call cold</div>
+          </div>
+          <div class="opp-card">
+            <div class="opp-card-label">Proposed move</div>
+            <div class="opp-card-text">Design a self-serve entry point: free plan run with limited uploads and a clear upgrade path to convert researchers into buyers without sales involvement</div>
+          </div>
+        </div>
+
+        <div class="gap-row">
+          <div class="gap-card">
+            <div class="gap-card-label">Gap 2 · Evidenced</div>
+            <div class="gap-card-text">Homepage hero reads "faster takeoffs, more accurate estimates." This is functional framing that any competitor can copy as the category matures in 2026</div>
+          </div>
+          <div class="opp-card">
+            <div class="opp-card-label">Proposed move</div>
+            <div class="opp-card-text">Bring the Series A platform narrative ("power how the world gets built") onto the homepage. Reframe around the estimator role shift, not the time savings</div>
+          </div>
+        </div>
+
+        <div class="gap-row">
+          <div class="gap-card">
+            <div class="gap-card-label">Gap 3 · Evidenced</div>
+            <div class="gap-card-text">Electrical, mechanical, and plumbing product pages exist but there is no trade-specific blog content, case studies, or community presence outside landscaping</div>
+          </div>
+          <div class="opp-card">
+            <div class="opp-card-label">Proposed move</div>
+            <div class="opp-card-text">Replicate the landscaping GTM playbook per trade: expo presence, vertical media, and at least one case study per trade before each launch</div>
+          </div>
+        </div>
+
+        <span class="sec-label" style="margin-top:5px;">Selected proof points</span>
+        <div class="proof-row">
+          <div class="proof-stat">
+            <div class="proof-num">10K+</div>
+            <div class="proof-label">Records scored in QIAGEN ABM framework</div>
+          </div>
+          <div class="proof-stat">
+            <div class="proof-num">F500</div>
+            <div class="proof-label">Entertainment clients served at ListenFirst</div>
+          </div>
+          <div class="proof-stat">
+            <div class="proof-num">GTM</div>
+            <div class="proof-label">Full strategy built and pitched to CEO at AKIA</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      <div class="footer-left">
+        <strong>Taruna Aiyyar</strong> · Northwestern Medill IMC, Data Analytics · tarunaraiyyar.github.io/tra_
+      </div>
+      <div class="footer-right">tarunaraiyyar@gmail.com</div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>
