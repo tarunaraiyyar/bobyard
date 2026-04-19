@@ -12,7 +12,7 @@
   --bg:         #e8e8e6;
   --bg2:        #ddddd9;
   --white:      #ffffff;
-  --nav:        #0f0f0f;
+  --nav:        #ffffff;
   --ink:        #111111;
   --ink2:       #3a3a3a;
   --ink3:       #888884;
@@ -46,54 +46,53 @@ body {
   flex-direction: column;
 }
 
-/* TOP NAV BAR — mirrors Bobyard header */
+/* TOP MARQUEE BAR with scrolling marquee */
 .topbar {
-  background: var(--nav);
-  padding: 0 12mm;
+  background: var(--white);
+  border-bottom: 1px solid var(--rule);
   height: 11mm;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  overflow: hidden;
+  position: relative;
+  flex-shrink: 0;
+  width: 100%;
+}
+
+.marquee-track {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  animation: marquee 18s linear infinite;
+  will-change: transform;
+}
+
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding-right: 14px;
+}
+
+.marquee-word {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--ink);
+  text-transform: uppercase;
+}
+
+.marquee-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--blue);
   flex-shrink: 0;
 }
 
-.topbar-brand {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-
-.brand-name {
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: #ffffff;
-  text-transform: uppercase;
-}
-
-.topbar-right {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.topbar-label {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 7.5px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: rgba(255,255,255,0.45);
-}
-
-.demo-btn {
-  background: var(--blue);
-  color: #fff;
-  font-size: 9px;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  padding: 4px 12px;
-  border-radius: 20px;
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }
 
 /* CONTENT AREA */
@@ -396,14 +395,31 @@ body {
 <body>
 <div class="page">
 
-  <!-- TOP NAV -->
+  <!-- TOP MARQUEE BAR -->
   <div class="topbar">
-    <div class="topbar-brand">
-      <span class="brand-name">Bobyard</span>
-    </div>
-    <div class="topbar-right">
-      <span class="topbar-label">Product Manager Application</span>
-      <span class="demo-btn">Taruna Aiyyar</span>
+    <div class="marquee-track">
+      <!-- First set -->
+      <div class="marquee-item"><span class="marquee-word">Bobyard</span><span class="marquee-dot"></span></div>
+      <div class="marquee-item"><span class="marquee-word">Bobyard</span><span class="marquee-dot"></span></div>
+      <div class="marquee-item"><span class="marquee-word">Bobyard</span><span class="marquee-dot"></span></div>
+      <div class="marquee-item"><span class="marquee-word">Bobyard</span><span class="marquee-dot"></span></div>
+      <div class="marquee-item"><span class="marquee-word">Bobyard</span><span class="marquee-dot"></span></div>
+      <div class="marquee-item"><span class="marquee-word">Bobyard</span><span class="marquee-dot"></span></div>
+      <div class="marquee-item"><span class="marquee-word">Bobyard</span><span class="marquee-dot"></span></div>
+      <div class="marquee-item"><span class="marquee-word">Bobyard</span><span class="marquee-dot"></span></div>
+      <div class="marquee-item"><span class="marquee-word">Bobyard</span><span class="marquee-dot"></span></div>
+      <div class="marquee-item"><span class="marquee-word">Bobyard</span><span class="marquee-dot"></span></div>
+      <!-- Duplicate for seamless loop -->
+      <div class="marquee-item"><span class="marquee-word">Bobyard</span><span class="marquee-dot"></span></div>
+      <div class="marquee-item"><span class="marquee-word">Bobyard</span><span class="marquee-dot"></span></div>
+      <div class="marquee-item"><span class="marquee-word">Bobyard</span><span class="marquee-dot"></span></div>
+      <div class="marquee-item"><span class="marquee-word">Bobyard</span><span class="marquee-dot"></span></div>
+      <div class="marquee-item"><span class="marquee-word">Bobyard</span><span class="marquee-dot"></span></div>
+      <div class="marquee-item"><span class="marquee-word">Bobyard</span><span class="marquee-dot"></span></div>
+      <div class="marquee-item"><span class="marquee-word">Bobyard</span><span class="marquee-dot"></span></div>
+      <div class="marquee-item"><span class="marquee-word">Bobyard</span><span class="marquee-dot"></span></div>
+      <div class="marquee-item"><span class="marquee-word">Bobyard</span><span class="marquee-dot"></span></div>
+      <div class="marquee-item"><span class="marquee-word">Bobyard</span><span class="marquee-dot"></span></div>
     </div>
   </div>
 
@@ -561,9 +577,9 @@ body {
     <!-- FOOTER -->
     <div class="footer">
       <div class="footer-left">
-        <strong>Taruna Aiyyar</strong> · Northwestern Medill IMC, Data Analytics · tarunaraiyyar.github.io/tra_
+        <strong>Taruna Aiyyar</strong>
       </div>
-      <div class="footer-right">tarunaraiyyar@gmail.com</div>
+      <div class="footer-right">taruna.r.aiyyar@gmail.com</div>
     </div>
 
   </div>
